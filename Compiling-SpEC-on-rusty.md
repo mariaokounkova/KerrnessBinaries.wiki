@@ -23,7 +23,7 @@ This should recognize the machine as `rusty`. In your home directory, create a `
 ```
 UseMakeColors = yes;
 EmailAddresses = YOUR_EMAIL;
-MaxMakeThreads = 24;
+MaxMakeThreads = 48;
 TensorYlmDataBaseDir = ~/.TensorYlmDB;
 ```
 
@@ -32,7 +32,7 @@ replacing `YOUR_EMAIL` with your email address.
 
 On `rusty`, the best way to compile is with an interactive job. On the head node, run
 
-```srun -p cca -N 1 -C ib --ntasks-per-node=24 -t 120 --pty /bin/bash```
+```srun -p cca -N 1 -C ib --ntasks-per-node=48 -t 120 --pty /bin/bash```
 
 this will provide you with a worker node, and you can use all 24 cores to compile `SpEC` using
 
