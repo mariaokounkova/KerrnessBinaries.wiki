@@ -2,7 +2,7 @@ Now let's use the `SpEC` `ApplyObservers` executable on some volume data.
 
 ### SpEC volume data
 
-Volume data in `SpEC` usually refers to the spacetime metric (called $\psi_{ab}$ in `SpEC`) and its spacetime derivatives (stored in a variable called $\kappa_{abc}$ in `SpEC`. Volume data is dumped on the entire computational domain at some fixed times in the simulation (in our project, for example, I've dumped the volume data every $0.1 M$). 
+Volume data in `SpEC` usually refers to the spacetime metric (called `psi` in `SpEC`) and its spacetime derivatives (stored in a variable called `kappa` in `SpEC`. Volume data is dumped on the entire computational domain at some fixed times in the simulation (in our project, for example, I've dumped the volume data every 0.1 M). 
 
 For example, on `rusty`, there's volume data for a segment of a simulation in 
 
