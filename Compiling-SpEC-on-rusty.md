@@ -5,7 +5,7 @@ In order to produce visualizations, we are going to use the `ApplyObservers` exe
 In order to compile the `SpEC` code on `rusty`, first follow the directions [on the SpEC wiki](https://github.com/sxs-collaboration/spec/wiki/New-to-SpEC) up to the `Build SpEC` section. Before configuring `SpEC`, copy over the configuration files for `rusty` (I haven't committed these to the main branch because the modules on `rusty` change quite often). 
 
 ```
-cd $SPEC_HOME
+cd spec
 cp /mnt/home/mokounkova/spec_main/configure .
 cp /mnt/home/mokounkova/spec_main/Support/Perl/Machines.pm Support/Perl/Machines.pm
 cp /mnt/home/mokounkova/spec_main/MakefileRules/Machines/Rusty_gcc.env MakefileRules/Machines
@@ -37,7 +37,7 @@ On `rusty`, the best way to compile is with an interactive job. On the head node
 this will provide you with a worker node, and you can use all 24 cores to compile `SpEC` using
 
 ```
-cd $SPEC_HOME
+cd spec
 make parallel
 ```
 
