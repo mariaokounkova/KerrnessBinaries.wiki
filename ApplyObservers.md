@@ -68,7 +68,7 @@ sbatch Submit.sh
 
 To monitor the run, look at the `SpEC.stdout` file (or the output in the terminal if you're using an interactive node). 
 
-At the end, you should obtain a directory called `Observation_*` which contains `DataVtk.pvd` file and a `DataVtk` directory that you can now copy over or mount to use with Paraview! 
+At the end, you should obtain a directory called `Observation_*` which contains `DataVtk.pvd` file and a `DataVtk` directory that you can now copy over to your laptop to use with Paraview! 
 
 ### ApplyObservers: next steps 
 
