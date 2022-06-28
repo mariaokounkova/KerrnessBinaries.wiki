@@ -8,8 +8,8 @@ In order to compile the `SpEC` code on `rusty`, first follow the directions [on 
 cd $SPEC_HOME
 cp /mnt/home/mokounkova/spec_main/configure .
 cp /mnt/home/mokounkova/spec_main/Support/Perl/Machines.pm Support/Perl/Machines.pm
-cp /mnt/home/mokounkova/spec_main/MakefileRules/Machines/Rusty_gcc.env /mnt/home/mokounkova/spec_main/MakefileRules/Machines
-cp /mnt/home/mokounkova/spec_main/MakefileRules/Machines/Rusty_gcc.def /mnt/home/mokounkova/spec_main/MakefileRules/Machines
+cp /mnt/home/mokounkova/spec_main/MakefileRules/Machines/Rusty_gcc.env MakefileRules/Machines
+cp /mnt/home/mokounkova/spec_main/MakefileRules/Machines/Rusty_gcc.def MakefileRules/Machines
 ```
 
 and then run
