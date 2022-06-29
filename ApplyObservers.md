@@ -32,13 +32,17 @@ For our project, there's volume data in the directories
 /mnt/ceph/users/mokounkova/Kerrness_0p1_0m1_q1
 ```
 
-where the format for each is `Kerrness_SPIN1_SPIN2_qMASSRATIO`, where all spins are along the z-axis (normal to the orbital plane). For example, `Kerrness_0p0_0p0_q2` has black holes with spins 0.0z, 0.0z (both non-spinning) and a mass-ratio of 2 between the black holes. Meanwhile, `Kerrness_0p1_0m1_q1` has black holes with spins 0.1z, -0.1z (one spin up and the other spin down, both with magnitude 0.1) and a mass-ratio of 1 between the black holes.
+where the format for each is `Kerrness_SPIN1_SPIN2_qMASSRATIO`, where all spins are along the z-axis (normal to the orbital plane). For example, `Kerrness_0p0_0p0_q2` has black holes with spins 0.0z, 0.0z (both non-spinning) and a mass-ratio of 2 between the black holes. Meanwhile, `Kerrness_0p1_0m1_q1` has black holes with spins 0.1z, -0.1z (one spin up and the other spin down, both with magnitude 0.1) and a mass-ratio of 1 between the black holes. **note that you do not need to copy these files into your directory - we will tell the ApplyObservers script where to find the data**
 
 ### Running ApplyObservers (an example)
 
-In order to run `ApplyObservers`, first check this repository (`KerrnessBinaries`) out on `rusty` in your home directory. 
+In order to run `ApplyObservers` we need input files, which are available in the project repository `KerrnessBinaries` (the very repository you're reading documentation for right now!). On `rusty` in your home directory, run 
 
-There are some example `ApplyObservers` scripts in [this directory](https://github.com/mariaokounkova/KerrnessBinaries/tree/master/ApplyObserversExample) of the repo. 
+```
+git clone git@github.com:mariaokounkova/KerrnessBinaries.git
+```
+
+There are some example `ApplyObservers` scripts in `KerrnessBinaries/ApplyObserversExample` 
 
 To use them, first copy them over to a directory on `rusty` in the `ceph` data storage area (this is where large datasets, include the data for the visualizations go). For example, mine is 
 
@@ -46,7 +50,19 @@ To use them, first copy them over to a directory on `rusty` in the `ceph` data s
 /mnt/ceph/users/mokounkova
 ```
 
-Then, copy over the `ApplyObserversExample` into that directory. This contains 3 files:
+and yours will be 
+
+```
+/mnt/ceph/users/your_username
+```
+
+Then, copy over the `ApplyObserversExample` into your ceph data storage area using
+ 
+```
+rsync -r /mnt/home/your_username /mnt/ceph/users/your_username
+```
+
+The `ApplyObserversExample` directory contains 3 files:
 
 1. `ApplyObservers.input` - this is the input file which will tell `ApplyObservers` what quantities to compute
 2. `run_script` - this is a script where you specify which data you would like to run `ApplyObservers` on and run it
