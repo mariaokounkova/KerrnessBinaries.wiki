@@ -30,6 +30,8 @@ For our project, there's volume data in the directories
 /mnt/ceph/users/mokounkova/Kerrness_0p0_0p0_q2
 /mnt/ceph/users/mokounkova/Kerrness_0p1_0p1_q1
 /mnt/ceph/users/mokounkova/Kerrness_0p1_0m1_q1
+/mnt/ceph/users/mokounkova/Kerrness_0p6_0p6_q1
+/mnt/ceph/users/mokounkova/Kerrness_0p6_0m6_q1
 ```
 
 where the format for each is `Kerrness_SPIN1_SPIN2_qMASSRATIO`, where all spins are along the z-axis (normal to the orbital plane). For example, `Kerrness_0p0_0p0_q2` has black holes with spins 0.0z, 0.0z (both non-spinning) and a mass-ratio of 2 between the black holes. Meanwhile, `Kerrness_0p1_0m1_q1` has black holes with spins 0.1z, -0.1z (one spin up and the other spin down, both with magnitude 0.1) and a mass-ratio of 1 between the black holes. **note that you do not need to copy these files into your directory - we will tell the ApplyObservers script where to find the data**
