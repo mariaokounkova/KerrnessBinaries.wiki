@@ -102,4 +102,29 @@ To modify what's actually being observed / what data gets dumped, change `ApplyO
 
 To see what we'll be computing for non-linearities, see `KerrnessObservers/ApplyObservers.input`
 
+### Making Animations in Paraview
+
+When working with Paraview, it's always good to "save your state" using File > Save State. This will save a .pvsm file that you can re-open later for your Paraview "work state". 
+
+To make animations in Paraview, we first need to save data to images and then combine them with ffmpeg. To make sure that all of our images have the same size, do 
+
+Tools > Lock View Size Custom (I usually pick 600 x 600 or something similar)
+
+Next, do File > Save Animation, and pick a directory where a collection of .png files will be stored (I usually make a directory for each set of .png files). So for example, I'll choose "Speciality" as my file name, and Paraview will save a bunch of files like "Speciality0001.png", "Speciality0002.png" etc
+
+Then, you can pick your image resolution (just make sure that both of these numbers are even!) and compression level for the images. 
+
+Once you have your set of images, you can animate them! First, we need ffmpeg, a command-line program that will stitch the images together. ffmpeg can be downloaded and installed [here](https://ffmpeg.org/) and then run from the command line. 
+
+In the directory with the images, you can use the `KerrnessBinaries/Animate` script, which runs ffmpeg as
+
+```~/ffmpeg -i FILE_NAME.%4d.png -vf fps=60 -pix_fmt yuv420p MOVIE_NAME.mp4```
+
+where `FILE_NAME` is the files like "Speciality" above. 
+
+
+
+
+
+
 
