@@ -1,7 +1,7 @@
 Below are the runs that we currently have for this project and associated metadata
 
 | ID | Mass Ratio | Spin 1 | Spin 2 | Final Mass (M) | Final Spin | Location on Rusty |
-| --- | --- | --- | --- | --- | --- | --- |
+| --- | --- | ------ | ------| --- | ------ | --- |
 | `Kerrness_0p0_0p0_q1` | 1 | (0, 0, 0) |  (0, 0, 0) | 0.9516 | (0, 0,  0.6866) | `/mnt/ceph/users/mokounkova/Kerrness_0p0_0p0_q1` |
 | `Kerrness_0p0_0p0_q2` | 2 | (0, 0, 0) |  (0, 0, 0) | 0.9613 | (0, 0,  0.6234) | `/mnt/ceph/users/mokounkova/Kerrness_0p0_0p0_q2` |
 | `Kerrness_0p1_0p1_q1` | 1 | (0, 0, 0.1) | (0, 0, 0.1) |  0.9487 | (0, 0, 0.7169) | `/mnt/ceph/users/mokounkova/Kerrness_0p1_0p1_q1` | 
