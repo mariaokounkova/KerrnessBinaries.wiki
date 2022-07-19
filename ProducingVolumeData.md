@@ -1,3 +1,5 @@
+### Running a `SpEC` simulation
+
 Let's run our very own `SpEC` simulation with some chosen parameters to produce volume data. 
 
 On `rusty` in your `ceph` data directory, first make a directory for your run, and then inside the directory, run
@@ -17,7 +19,12 @@ This will give you values of `Omega0`, `D0`, and `adot` to ensure that the simul
 
 This will also give you an estimated value of the merger time, but this won't be terribly accurate. 
 
-Then, replace these values in the `Params.input` file. In the `Ev/DoMultipleRuns.input` file, change the resolutions that you would like to run under `Levs`. Initially, choose `2` for a low-resolution simulation so that we can compute the merger time more accurately. In `Ev/Evolution.input`, under `WallClock(Hours = 24;),`, add in the line
+Then, replace these values in the `Params.input` file. In the `Ev/DoMultipleRuns.input` file, change the resolutions that you would like to run under `Levs`. Initially, choose `2` for a low-resolution simulation so that we can compute the merger time more accurately, setting
+```
+my $MinLev = 2;
+my $MaxLev = 2;
+```
+ In `Ev/Evolution.input`, under `WallClock(Hours = 24;),`, add in the line
 
 ```FinalTime(FinalTime = __FinalTime__;),```
 
@@ -29,18 +36,46 @@ Then, in `Ev/DoMultipleRuns.input`, before `my $StartTime = 0;`, add in the line
 my $FinalTime = FINAL_TIME;
 ```
 
-choosing some final time `FINAL_TIME` that's after the predicted merger time (maybe the predicted merger time + 200 or so). In the same file, under the line `"__HoursToRun__" => $HoursToRun,`, add in the line
+choosing some final time `FINAL_TIME` that's after the predicted merger time (maybe the predicted merger time + 100 or so). In the same file, under the line `"__HoursToRun__" => $HoursToRun,`, add in the line
 
 ```
 "__FinalTime__" => $FinalTime,
 ```
 
-Repeat the procedure in the `DoMultipleRunsRingdown.input` and 
-and run
+Repeat the procedure in the `Ev/DoMultipleRunsRingdown.input` and `Ev/EvolutionRingdown.input`
+
+Then, run
 
 `./StartJob.sh` to begin the evolution. 
 
+This should take around a day, after which you'll have the value of the merger time in the `SpEC.out` file before `Lev2_Ringdown`. 
 
-To do: running a simulation
+### Dumping volume data
 
-To do: editing for finer timesteps 
+Now that we have the merger time, let's run a finer resolution to actually dump the spacetime metric volume data. Everything we do here will be in the `Ev` directory. We'll need to modify the levs in `DoMultipleRuns.input`, setting 
+```
+my $MinLev = 4;
+my $MaxLev = 4;
+```
+
+Next, we'll add the data dumping command. In `GrObservers.input`, right under `Observers=`, add in the lines
+
+```
+     Add(ObservationTrigger=EveryDeltaT(DeltaT=DELTA_T;
+         TriggerIntervalBegin=VOLUME_DATA_START;
+         TriggerIntervalEnd=VOLUME_DATA_END;
+        Observers =  DumpTensors(Input=psi,kappa;);
+    ),
+```
+replacing `DELTA_T` with how often you'd like to dump the data (for example `0.1` for every 0.1 M), `VOLUME_DATA_START` and `VOLUME_DATA_END` will be when you want to start dumping and end dumping the volume data (so a little before the merger time, and a little after the merger time). Repeat this process in `GrObserversRingdown.input`
+
+Then, run
+
+`DoMultipleRuns -n -i -e SpEC` to generate the `Lev4_AA` directory. Go into `Lev4_AA` and do 
+
+```sbatch Submit.sh```
+
+in order to run this higher-resolution simulation and dump the volume data. 
+
+
+
