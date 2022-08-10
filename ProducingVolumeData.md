@@ -52,7 +52,9 @@ To monitor your job in the queue in `rusty`, run
 
 `squeue -a -u your_username`
 
-This should take around a day, after which you'll have the value of the merger time in the `SpEC.out` file before `Lev2_Ringdown`. 
+First, the initial data will be made in the `ID` and `ID/EvID` directories. Initial data corresponds to solving the Einstein Field Equations for a BBH system at t = 0, providing volume data for the spacetime metric at t = 0 that all of the Levs will be able to use. 
+
+Then, `SpEC` will automatically start the evolution, making the directory `Lev2_AA` in the `Ev` directory. Then `Lev2_AB` will be made as the evolution continues, and so on until you get a `Lev2_Ringdown/Lev2_AA` directories and so on after which you'll have the value of the merger time in the `SpEC.out` file before `Lev2_Ringdown`. 
 
 ### Dumping volume data
 
