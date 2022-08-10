@@ -48,6 +48,10 @@ Then, run
 
 `./StartJob.sh` to begin the evolution. 
 
+To monitor your job in the queue in `rusty`, run 
+
+`squeue -a -u your_username`
+
 This should take around a day, after which you'll have the value of the merger time in the `SpEC.out` file before `Lev2_Ringdown`. 
 
 ### Dumping volume data
