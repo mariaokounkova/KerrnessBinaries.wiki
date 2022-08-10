@@ -67,7 +67,27 @@ First, the initial data will be made in the `ID` and `ID/EvID` directories. Init
 
 Then, `SpEC` will automatically start the evolution, making the directory `Lev4_AA` in the `Ev` directory. Then `Lev4_AB` will be made as the evolution continues, and so on until you get a `Lev4_Ringdown/Lev4_AA` directories and so on after which you'll have the value of the merger time in the `SpEC.out` file before `Lev4_Ringdown`. 
 
-_Tip: if you don't think you have a good estimate for the merger time (if you want to observe around merger), try running a `Lev2` evolution first to get a better estimate that you would from `ZeroEccParamsFromPN`_
+#### Tip: if you don't know what times you'd like to dump data for
+
+If you don't think you have a good estimate for the merger time (if you want to observe around merger), try running a `Lev2` evolution first 
+by setting
+```
+my $MinLev = 2;
+my $MaxLev = 2;
+```
+to get a better estimate that you would from `ZeroEccParamsFromPN`. After that, look in the last segment that you have before `Lev2_Ringdown` and look at the last `t=` line above the `Termination condition CommonHorizon`. For example, `t=1226.0`. This will give you the merger time, and you can use this to inform the DumpTensors times you choose. Then update the input files in the the `Ev` directory, set
+
+```
+my $MinLev = 4;
+my $MaxLev = 4;
+```
+in `DoMultipleRuns.input`, and then run
+
+`DoMultipleRuns -n -i -e SpEC`
+
+which will have a `Lev4_AA` directory. Then go into the `Lev4_AA` directory, and so
+
+`sbatch Submit.sh`
 
 ### Debugging a SpEC simulation
 
