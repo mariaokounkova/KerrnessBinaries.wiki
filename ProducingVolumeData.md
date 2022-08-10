@@ -57,7 +57,7 @@ replacing `DELTA_T` with how often you'd like to dump the data (for example `0.1
 
 Then, go back to your run directory (the one with `Params.input`, `Ev`, and `ID`), and do
 
-`./StartJob.sh` to begin the evolution. 
+`./StartJob.sh` to make the initial data and begin the evolution. 
 
 To monitor your job in the queue in `rusty`, run 
 
