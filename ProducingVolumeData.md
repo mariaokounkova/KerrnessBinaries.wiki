@@ -85,7 +85,7 @@ in `DoMultipleRuns.input`, and then run
 
 `DoMultipleRuns -n -i -e SpEC`
 
-which will have a `Lev4_AA` directory. Then go into the `Lev4_AA` directory, and so
+which will make a `Lev4_AA` directory. Then go into the `Lev4_AA` directory, and so
 
 `sbatch Submit.sh`
 
