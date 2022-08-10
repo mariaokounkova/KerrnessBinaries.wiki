@@ -55,7 +55,7 @@ Next, we'll add the data dumping command. In `GrObservers.input`, right under `O
 ```
 replacing `DELTA_T` with how often you'd like to dump the data (for example `0.1` for every 0.1 M), `VOLUME_DATA_START` and `VOLUME_DATA_END` will be when you want to start dumping and end dumping the volume data (so a little before the merger time, and a little after the merger time). Repeat this process in `GrObserversRingdown.input`
 
-Then, run
+Then, go back to your run directory (the one with `Params.input`, `Ev`, and `ID`), and do
 
 `./StartJob.sh` to begin the evolution. 
 
