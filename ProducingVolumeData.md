@@ -75,7 +75,7 @@ by setting
 my $MinLev = 2;
 my $MaxLev = 2;
 ```
-to get a better estimate that you would from `ZeroEccParamsFromPN`. After that, look in the last segment that you have before `Lev2_Ringdown` and look at the last `t=` line above the `Termination condition CommonHorizon`. For example, `t=1226.0`. This will give you the merger time, and you can use this to inform the DumpTensors times you choose. Then update the input files in the the `Ev` directory, set
+to get a better estimate that you would from `ZeroEccParamsFromPN`. After that, look in the last segment that you have before `Lev2_Ringdown` and look at `Run/SpEC.out`. Look at the last `t=` line above the `Termination condition CommonHorizon`. For example, `t=1226.0`. This will give you the merger time, and you can use this to inform the DumpTensors times you choose. Then update the input files in the the `Ev` directory, set
 
 ```
 my $MinLev = 4;
