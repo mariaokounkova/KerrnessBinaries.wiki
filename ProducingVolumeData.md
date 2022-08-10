@@ -77,5 +77,15 @@ Then, run
 
 in order to run this higher-resolution simulation and dump the volume data. 
 
+### Getting finer data from a SpEC simulation
 
+Let's say you have an existing simulation, but want data dumped more finely at some times. This can be achieved by re-running the segments (like "`Lev4_AF`" or "`Lev4_Ringdown/Lev4_AA`") containing the relevant data. You can see which physical times each segment corresponds to by looking at the `Run/SpEC.out` file to see the start and end times. 
+
+Once you have selected a segment you'd like to re-run, rename the existing `Run` directory to `Run_Previous` (or something of your choosing) with `mv Run Run_Previous`. 
+
+Then, repeat the procedure above with changing the `GrObservers.input`, `Evolution.input`,`DoMultipleRuns.input` (and corresponding `Ringdown` files if necessary) to the desired data dumping start and end times, and frequencies that you would like. The just do
+
+`sbatch Submit.sh` 
+
+to generate your new run for the segment
 
