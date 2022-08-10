@@ -67,7 +67,7 @@ Next, we'll add the data dumping command. In `GrObservers.input`, right under `O
 ```
      Add(ObservationTrigger=EveryDeltaT(DeltaT=DELTA_T;
          TriggerIntervalBegin=VOLUME_DATA_START;
-         TriggerIntervalEnd=VOLUME_DATA_END;
+         TriggerIntervalEnd=VOLUME_DATA_END);
         Observers =  DumpTensors(Input=psi,kappa;);
     ),
 ```
