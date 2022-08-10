@@ -19,10 +19,10 @@ This will give you values of `Omega0`, `D0`, and `adot` to ensure that the simul
 
 This will also give you an estimated value of the merger time, but this won't be terribly accurate. 
 
-Then, replace these values in the `Params.input` file. In the `Ev/DoMultipleRuns.input` file, change the resolutions that you would like to run under `Levs`. Initially, choose `2` for a low-resolution simulation so that we can compute the merger time more accurately, setting
+Then, replace these values in the `Params.input` file. In the `Ev/DoMultipleRuns.input` file, change the resolutions that you would like to run under `Levs`, so for example
 ```
-my $MinLev = 2;
-my $MaxLev = 2;
+my $MinLev = 4;
+my $MaxLev = 4;
 ```
  In `Ev/Evolution.input`, under `WallClock(Hours = 24;),`, add in the line
 
@@ -44,26 +44,6 @@ choosing some final time `FINAL_TIME` that's after the predicted merger time (ma
 
 Repeat the procedure in the `Ev/DoMultipleRunsRingdown.input` and `Ev/EvolutionRingdown.input`
 
-Then, run
-
-`./StartJob.sh` to begin the evolution. 
-
-To monitor your job in the queue in `rusty`, run 
-
-`squeue -a -u your_username`
-
-First, the initial data will be made in the `ID` and `ID/EvID` directories. Initial data corresponds to solving the Einstein Field Equations for a BBH system at t = 0, providing volume data for the spacetime metric at t = 0 that all of the Levs will be able to use. 
-
-Then, `SpEC` will automatically start the evolution, making the directory `Lev2_AA` in the `Ev` directory. Then `Lev2_AB` will be made as the evolution continues, and so on until you get a `Lev2_Ringdown/Lev2_AA` directories and so on after which you'll have the value of the merger time in the `SpEC.out` file before `Lev2_Ringdown`. 
-
-### Dumping volume data
-
-Now that we have the merger time, let's run a finer resolution to actually dump the spacetime metric volume data. Everything we do here will be in the `Ev` directory. We'll need to modify the levs in `DoMultipleRuns.input`, setting 
-```
-my $MinLev = 4;
-my $MaxLev = 4;
-```
-
 Next, we'll add the data dumping command. In `GrObservers.input`, right under `Observers=`, add in the lines
 
 ```
@@ -77,11 +57,17 @@ replacing `DELTA_T` with how often you'd like to dump the data (for example `0.1
 
 Then, run
 
-`DoMultipleRuns -n -i -e SpEC` to generate the `Lev4_AA` directory. Go into `Lev4_AA` and do 
+`./StartJob.sh` to begin the evolution. 
 
-```sbatch Submit.sh```
+To monitor your job in the queue in `rusty`, run 
 
-in order to run this higher-resolution simulation and dump the volume data. 
+`squeue -a -u your_username`
+
+First, the initial data will be made in the `ID` and `ID/EvID` directories. Initial data corresponds to solving the Einstein Field Equations for a BBH system at t = 0, providing volume data for the spacetime metric at t = 0 that all of the Levs will be able to use. 
+
+Then, `SpEC` will automatically start the evolution, making the directory `Lev4_AA` in the `Ev` directory. Then `Lev4_AB` will be made as the evolution continues, and so on until you get a `Lev4_Ringdown/Lev4_AA` directories and so on after which you'll have the value of the merger time in the `SpEC.out` file before `Lev4_Ringdown`. 
+
+_Tip: if you don't think you have a good estimate for the merger time (if you want to observe around merger), try running a `Lev2` evolution first to get a better estimate that you would from `ZeroEccParamsFromPN`_
 
 ### Getting finer data from a SpEC simulation
 
