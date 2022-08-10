@@ -69,6 +69,16 @@ Then, `SpEC` will automatically start the evolution, making the directory `Lev4_
 
 _Tip: if you don't think you have a good estimate for the merger time (if you want to observe around merger), try running a `Lev2` evolution first to get a better estimate that you would from `ZeroEccParamsFromPN`_
 
+### Debugging a SpEC simulation
+
+If your run has an error (let's say you can't find it in the queue), go into the last segment that was made (so `Lev2_AA` for example if it has just started and you got an error right away). Go into the `Run` directory, and see what one of the `Errors*.txt` files says, which should help you debug (or if not, contact the SXS Slack `SpEC` channel). Once you know what the issue is, make the necessary changes to the `*.input` files in the segment (inside `Lev*_*`). Then, get rid of the buggy `Run` with
+
+`rm -r Run`
+
+and submit the job restart with 
+
+`sbatch Submit.sh`
+
 ### Getting finer data from a SpEC simulation
 
 Let's say you have an existing simulation, but want data dumped more finely at some times. This can be achieved by re-running the segments (like "`Lev4_AF`" or "`Lev4_Ringdown/Lev4_AA`") containing the relevant data. You can see which physical times each segment corresponds to by looking at the `Run/SpEC.out` file to see the start and end times. 
